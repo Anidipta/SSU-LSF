@@ -3,6 +3,9 @@
 <p align="center"><i>Forget the anomaly. Keep the climate.</i></p>
 <p align="center">
   <a href="https://github.com/Anidipta/SSU-LSF">Code</a> ·
+  <a href="https://arxiv.org/abs/2610.02248">arXiv</a> ·
+  <a href="#video">Video (2:30)</a> ·
+  <a href="#citation">Citation</a> ·
   <a href="SSU_LSF_Global_South_AI%20(2).pdf">Paper (PDF)</a> ·
   <a href="index.html">Project page</a> ·
   <a href="docs/METHOD.md">Method</a> ·
@@ -26,6 +29,14 @@ forward-propagating the bias long after the physical cause ends. SSU-LSF removes
 Code for *State-Space Unlearning for Non-Stationary Bias in Land Surface Forecasting*
 (NeurIPS 2026 Workshop GlobalSouthAI). The paper PDF is kept at the repository root:
 [`SSU_LSF_Global_South_AI (2).pdf`](SSU_LSF_Global_South_AI%20(2).pdf).
+
+## Video
+
+**What happens when irrigation stops, but the model keeps predicting greener fields?**
+
+[![SSU-LSF video overview by Anidipta Pal, GlobalSouthAI Workshop at NeurIPS 2026](video/preview.jpg)](video/ssu-lsf.mp4)
+
+[**Open on Youtube**](https://youtu.be/76_6o-pRdOI)
 
 ## Reported results
 
@@ -99,7 +110,7 @@ What the configuration reproduces, and what it does not:
 | Paper claim | Here |
 |---|---|
 | The absorbed bias survives into the evaluation window, so CRR compares distinguishable RMSEs | reproduced: CM carries 131.5% more affected-location error than OR (64.5% on the compact grid) |
-| ρ_max ≈ 0.91, and the footprint is the window plus a geometric tail | reproduced: ρ_max = 0.919, tail half-width ⌈0.5ρ/(1−ρ)⌉ = 6 steps, |Φ| = 25 |
+| ρ_max ≈ 0.91, and the footprint is the window plus a geometric tail | reproduced: ρ_max = 0.919, tail half-width ⌈0.5ρ/(1−ρ)⌉ = 6 steps, ∣Φ∣ = 25 |
 | GR degrades the clean domain by 7–22% | reproduced: 20.5% (17.1% on the compact grid) |
 | SSU-LSF's clean-domain damage stays at or below the 4.2% worst case | reproduced: −1.7% here, 3.8% on the compact grid |
 | TCI ordering CM < GR < SSU-LSF < OR (0.601 < 0.774 < 0.847 < 0.891) | reproduced: 0.641 < 0.648 < 0.655 < 0.721 |
@@ -150,6 +161,10 @@ on the first `torch.tensor(np_array)` under NumPy 2.
 │   ├── unlearn.py           # Algorithm 1 (KL trust region + spatial TV)
 │   ├── metrics.py           # CRR, RMSE, SCS, TCI (Appendix G.5)
 │   └── pipeline.py          # end-to-end experiment
+├── video/
+│   ├── ssu-lsf.mp4          # workshop video (2:30)
+│   ├── ssu-lsf.srt          # English captions
+│   └── preview.jpg          # README preview
 ├── tests/test_smoke.py
 ├── docs/
 │   ├── METHOD.md            # method in brief
@@ -164,18 +179,17 @@ on the first `torch.tensor(np_array)` under NumPy 2.
 ## Citation
 
 ```bibtex
-@inproceedings{pal2026ssulsf,
-  title     = {State-Space Unlearning for Non-Stationary Bias in Land Surface Forecasting},
-  author    = {Pal, Anidipta},
-  booktitle = {NeurIPS 2026 Workshop on GlobalSouthAI},
-  year      = {2026}
+@misc{pal2026statespaceunlearningnonstationarybias,
+  title={State-Space Unlearning for Non-Stationary Bias in Land Surface Forecasting},
+  author={Anidipta Pal},
+  year={2026},
+  eprint={2610.02248},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2610.02248},
 }
 ```
-
-Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
 
 ## License
 
 MIT, see [LICENSE](LICENSE).
-
-
