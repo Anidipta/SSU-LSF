@@ -34,7 +34,7 @@ Code for *State-Space Unlearning for Non-Stationary Bias in Land Surface Forecas
 
 **What happens when irrigation stops, but the model keeps predicting greener fields?**
 
-[![SSU-LSF video overview by Anidipta Pal, GlobalSouthAI Workshop at NeurIPS 2026]()](https://github.com/Anidipta/SSU-LSF/blob/main/video/SSU-LSF-Workshop.mp4)
+[![SSU-LSF video overview by Anidipta Pal, GlobalSouthAI Workshop at NeurIPS 2026](video/preview.png)](https://github.com/Anidipta/SSU-LSF/blob/main/video/SSU-LSF-Workshop.mp4)
 
 [**Open on Youtube**](https://youtu.be/76_6o-pRdOI)
 
